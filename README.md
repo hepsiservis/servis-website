@@ -1,45 +1,61 @@
+# Servis Website
+
+Teknik servisler için ücretsiz ve açık kaynak web sitesi altyapısı. Aşağıdaki butonla sitenizi kendi Cloudflare hesabınıza kurabilirsiniz. Sunucu kiralamanız ya da bilgisayarınıza program yüklemeniz gerekmiyor.
+
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/hepsiservis/servis-website)
 
-# Astro Starter Kit: Minimal
+> [!NOTE]
+> Proje geliştirme aşamasında. Şu an kurarsanız boş bir başlangıç sayfası göreceksiniz, servislere özel tasarım henüz eklenmedi. Tasarım eklendiğinde önceden kurulmuş siteler kendiliğinden güncellenmeyecek.
+
+## Kurulum
+
+Başlamadan önce bir Cloudflare hesabı, bir de GitHub ya da GitLab hesabı açın. İkisinin de ücretsiz planı yetiyor.
+
+1. Yukarıdaki butona tıklayıp Cloudflare hesabınıza girin.
+2. GitHub ya da GitLab hesabınızı bağlayın.
+3. Açılan sayfada projenize bir ad verin. Sitenizin ilk adresi bu adla başlıyor: `proje-adi.hesabiniz.workers.dev`
+4. Kurulumu başlatın. Cloudflare projeyi GitHub ya da GitLab hesabınıza kopyalayıp sitenizi yayına alıyor.
+
+## Kurulumdan sonra
+
+- **Kendi alan adınızı bağlayın.** `workers.dev` adresi deneme için yeterli, işletme siteniz için Cloudflare de kendi alan adınızı kullanmanızı öneriyor. Alan adınızı Cloudflare hesabınıza ekledikten sonra Worker'ınızın sayfasında **Settings > Domains & Routes > Add > Custom Domain** yolunu izleyin.
+- **Siteyi düzenleyin.** Sitenin dosyaları artık sizin hesabınızda. Ana dala (`main`) kaydettiğiniz her değişikliği Cloudflare kendiliğinden yayına alıyor.
+- **Yeni sürümleri takip edin.** Kurulum, projenin o günkü halini kopyalıyor. Bu repoya sonradan eklenenler sitenize kendiliğinden gelmiyor.
+
+## Cloudflare'in ücretsiz planı neleri kapsıyor?
+
+Bu proje statik bir site ürettiği için ziyaretçi sayınız artsa da Cloudflare'e sayfa görüntüleme başına ücret ödemiyorsunuz.
+
+| | Ücretsiz planda |
+| --- | --- |
+| Statik sayfa ve dosya istekleri | Sınırsız |
+| Siteyi yeniden yayınlama | Ayda 3.000 derleme dakikası |
+| Dosya sayısı ve boyutu | 20.000 dosya, dosya başına en fazla 25 MiB |
+| SSL sertifikası | Dahil, kendiliğinden yenileniyor |
+| DDoS koruması | Dahil, kotasız |
+| Ziyaretçi istatistikleri (Web Analytics) | Dahil |
+
+Limitleri Aralık 2026'da Cloudflare'in dokümanlarından aldık, güncel hallerine [fiyatlandırma](https://developers.cloudflare.com/workers/platform/pricing/) ve [limitler](https://developers.cloudflare.com/workers/platform/limits/) sayfalarından bakabilirsiniz. Alan adı bu plana dahil değil, onu ayrıca satın almanız gerekiyor.
+
+## Özel çözüm ve destek
+
+Servisinize özel bir tasarım, ek bir özellik ya da kurulumda yardım istiyorsanız bize yazın: [Hepsi Servis iletişim sayfası](https://www.hepsiservis.com/iletisim/)
+
+Bu projeyi [Hepsi Servis](https://www.hepsiservis.com/) geliştiriyor. Hepsi Servis, Türkiye'deki yetkili servislerin bağımsız dizini.
+
+## Geliştiriciler için
+
+Site [Astro](https://astro.build/) ile yazıldı ve Cloudflare Workers üzerinde statik olarak yayınlanıyor. Bilgisayarınızda Node.js 22.23.4 ya da üzeri bir sürüm bulunmalı.
 
 ```sh
-npm create astro@latest -- --template minimal
+git clone https://github.com/hepsiservis/servis-website.git
+cd servis-website
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Site `localhost:4321` adresinde açılıyor. Cloudflare'in kurulumda çalıştırdığı derlemeyi kendi bilgisayarınızda denemek için `npx cf build` komutunu kullanın.
 
-## 🚀 Project Structure
+## Lisans
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[MIT](LICENSE). [LICENSE](LICENSE) dosyasındaki telif notunu koruyarak siteyi ticari amaçla da kullanabilir, istediğiniz gibi değiştirebilirsiniz.
