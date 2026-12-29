@@ -5,26 +5,31 @@ Teknik servisler için ücretsiz ve açık kaynak web sitesi altyapısı. Aşağ
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/hepsiservis/servis-website)
 
 > [!NOTE]
-> Proje geliştirme aşamasında. Şu an kurarsanız boş bir başlangıç sayfası göreceksiniz, servislere özel tasarım henüz eklenmedi. Tasarım eklendiğinde önceden kurulmuş siteler kendiliğinden güncellenmeyecek.
+> Proje geliştirme aşamasında, servislere özel tasarım henüz eklenmedi. Şu an kurarsanız üzerinde yalnızca "Astro" yazan bir başlangıç sayfası göreceksiniz, bu sayfa açılıyorsa kurulum tamamlanmış demektir. Tasarım eklendiğinde önceden kurulmuş siteler kendiliğinden güncellenmeyecek.
 
 ## Kurulum
 
-Başlamadan önce bir Cloudflare hesabı, bir de GitHub ya da GitLab hesabı açın. İkisinin de ücretsiz planı yetiyor.
+Başlamadan önce birer Cloudflare ve GitHub hesabı açın. İkisinin de ücretsiz planı yetiyor.
 
 1. Yukarıdaki butona tıklayıp Cloudflare hesabınıza girin.
-2. GitHub ya da GitLab hesabınızı bağlayın.
+2. GitHub hesabınızı bağlayın.
 3. Açılan sayfada projenize bir ad verin. Sitenizin ilk adresi bu adla başlıyor: `proje-adi.hesabiniz.workers.dev`
-4. Kurulumu başlatın. Cloudflare projeyi GitHub ya da GitLab hesabınıza kopyalayıp sitenizi yayına alıyor.
+4. Kurulumu başlatın. Cloudflare projeyi GitHub hesabınıza kopyalayıp sitenizi yayına alıyor.
 
 ## Kurulumdan sonra
 
-- **Kendi alan adınızı bağlayın.** `workers.dev` adresi deneme için yeterli, işletme siteniz için Cloudflare de kendi alan adınızı kullanmanızı öneriyor. Alan adınızı Cloudflare hesabınıza ekledikten sonra Worker'ınızın sayfasında **Settings > Domains & Routes > Add > Custom Domain** yolunu izleyin.
+- **Kendi alan adınızı bağlayın.** `workers.dev` adresi deneme için yeterli, işletme siteniz için Cloudflare de kendi alan adınızı kullanmanızı öneriyor.
+  1. Alan adınızı Cloudflare hesabınıza ekleyin.
+  2. Alan adınızı aldığınız firmanın panelinde nameserver'ları Cloudflare'in verdikleriyle değiştirin. Böylece alan adınızın DNS'ini Cloudflare'den yönetiyorsunuz. Alan adını Cloudflare'den aldıysanız bu adımı atlayın.
+  3. Worker'ınızın sayfasında **Settings > Domains & Routes > Add > Custom Domain** yolunu izleyin.
+
+  Alan adınızla e-posta kullanıyorsanız nameserver'ları değiştirmeden önce e-posta kayıtlarınızın Cloudflare'e eksiksiz geçtiğini kontrol edin. Cloudflare mevcut kayıtları tarıyor ama hepsini bulamayabiliyor.
 - **Siteyi düzenleyin.** Sitenin dosyaları artık sizin hesabınızda. Ana dala (`main`) kaydettiğiniz her değişikliği Cloudflare kendiliğinden yayına alıyor.
 - **Yeni sürümleri takip edin.** Kurulum, projenin o günkü halini kopyalıyor. Bu repoya sonradan eklenenler sitenize kendiliğinden gelmiyor.
 
 ## Cloudflare'in ücretsiz planı neleri kapsıyor?
 
-Bu proje statik bir site ürettiği için ziyaretçi sayınız artsa da Cloudflare'e sayfa görüntüleme başına ücret ödemiyorsunuz.
+Site yalnızca statik dosyalardan oluşuyor, sunucuda çalışan kod yok. Statik dosya istekleri Cloudflare'de ücretsiz ve sınırsız, bu yüzden ziyaretçi sayınız artsa da sayfa görüntüleme başına ücret ödemiyorsunuz. İleride siteye sunucu kodu eklerseniz o istekler ayrı sayılıyor, ücretsiz planda bunun için günde 100.000 istek hakkınız var.
 
 | | Ücretsiz planda |
 | --- | --- |
@@ -41,7 +46,7 @@ Limitleri Aralık 2026'da Cloudflare'in dokümanlarından aldık, güncel haller
 
 Servisinize özel bir tasarım, ek bir özellik ya da kurulumda yardım istiyorsanız bize yazın: [Hepsi Servis iletişim sayfası](https://www.hepsiservis.com/iletisim/)
 
-Bu projeyi [Hepsi Servis](https://www.hepsiservis.com/) geliştiriyor. Hepsi Servis, Türkiye'deki yetkili servislerin bağımsız dizini.
+[Hepsi Servis](https://www.hepsiservis.com/) bu projeyi, teknik servislerin dijitalleşmesini kolaylaştırmak için geliştiriyor. Hepsi Servis, Türkiye'deki yetkili servislerin bağımsız dizini.
 
 ## Geliştiriciler için
 
